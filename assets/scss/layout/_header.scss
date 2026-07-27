@@ -1,0 +1,313 @@
+@use "../global" as *;
+
+/* ====================
+  header
+==================== */
+// ドロワーメニュー表示中に背景ページのスクロール停止
+body.is-fixed {
+  overflow: hidden;
+
+  #js-to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+// リサイズ操作中はアニメーションを強制オフにする
+body.is-resizing #js-drawer-button,
+body.is-resizing #js-drawer-content {
+  transition: none;
+  animation: none;
+}
+
+
+.top-page {
+  .l-header {
+    top: 575px;
+  }
+}
+
+.sub-page {
+  .l-header {
+    top: 275px;
+  }
+}
+
+.l-header {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  z-index: 9999;
+}
+
+.l-header__inner {
+  max-width: calc(875px + 40px);
+  display: flex;
+  align-items: center;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.l-header__logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-right: 4.5%;
+
+  @include mq("md") {
+    display: none; //SPで非表示
+  }
+
+  img {
+    width: 80px;
+    height: 80px;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.l-header__logo-title {
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+// ハンバーガーメニュー
+.l-header__icon {
+  display: none;
+
+  @include mq("md") {
+    display: block;
+  }
+}
+
+.l-drawer-icon {
+  @include mq("md") {
+    position: fixed;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border-radius: 4px;
+    top: 20px;
+    right: 20px;
+    background-color: $green;
+  }
+}
+
+.l-drawer-icon__bar {
+  @include mq("md") {
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    background-color: $white;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    &::before,
+    &::after {
+      position: absolute;
+      content: "";
+      width: 30px;
+      height: 2px;
+      background-color: $white;
+      left: 50%;
+      transform: translate(-50%);
+      transition: top 0.3s ease, transform 0.3s ease;
+    }
+
+    &::before {
+      top: -12px;
+    }
+
+    &::after {
+      top: 12px;
+    }
+  }
+}
+
+//.drawer-iconに.is-checkedが付いたら.drawer-icon__barを✖に変える
+.l-drawer-icon.is-checked {
+  .l-drawer-icon__bar {
+    background-color: transparent;
+
+    &::before {
+      top: 0;
+      transform: translate(-50%) rotate(45deg);
+      transition: top 0.3s ease, transform 0.3s ease;
+    }
+
+    &::after {
+      top: 0;
+      transform: translate(-50%) rotate(-45deg);
+      transition: top 0.3s ease, transform 0.3s ease;
+    }
+  }
+}
+
+
+//PC用ナビメニュー
+.l-header__nav {
+  max-width: 681px;
+  width: 100%;
+
+  //SP用ドロワーメニューに上書き
+  @include mq("md") {
+    position: fixed;
+    z-index: 100;
+    padding-top: 70px;
+    overflow-y: auto; //中身が長い場合スクロールを出す
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding-left: 0;
+    background-color: $background-color;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%); //高さ分上に隠す
+    transition: transform 0.4s ease;
+
+    &.is-checked {
+      transform: translateY(0); //ドロワーメニューを開くと上からスライド表示
+
+      .c-mv__contact-box {
+        padding: 12px 0;
+      }
+    }
+  }
+}
+
+.l-header__nav-list {
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  ///縦並びに上書き
+  @include mq("md") {
+    flex-direction: column;
+  }
+}
+
+.l-header__nav-item {
+  position: relative;
+  flex-grow: 1; //均等に広がる
+
+  @include mq("md") {
+    width: 100%; //ドロワーメニューの中
+  }
+
+  &:not(:last-of-type) {
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%) rotate(30deg);
+      width: 1px;
+      height: 25px;
+      background-color: $gray;
+
+      @include mq("md") {
+        content: none; //最後だけ擬似要素の斜線を消す
+      }
+    }
+  }
+}
+
+.l-header__nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap; //テキストを折り返さない
+  padding: 8px;
+
+  @include mq("md") {
+    padding: 24px;
+  }
+}
+
+//下線アニメーション
+.l-header__nav-line a {
+  position: relative;
+
+  &::after {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background-color: $green;
+    transform: scaleX(0);
+    transition: transform 0.4s;
+
+    @include mq("md") {
+      width: 100px;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+    }
+  }
+
+  &:hover {
+    opacity: 1;
+    &::after {
+      transform: scale(1);
+
+      @include mq("md") {
+        transform: translateX(-50%) scaleX(1);
+      }
+    }
+  }
+}
+
+.l-header__nav-link--en {
+  color: $green;
+  font-weight: 600;
+  line-height: 1.625;
+
+  @include mq("md") {
+    font-size: 18px;
+  }
+}
+
+.l-header__nav-link--ja {
+  color: $dark-gray;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  @include mq("md") {
+    font-size: 14px;
+  }
+}
+
+
+// SPドロワーメニュー用コンタクトボックス
+.l-header__nav-contact-item {
+  display: none; //PC時は非表示
+
+  @include mq("md") {
+    display: block;
+    padding: 24px;
+  }
+}
+
+.c-mv__contact-box.l-header__nav-contact-box {
+  position: static;
+  top: auto;
+  right: auto;
+  width: 220px;
+  margin-inline: auto;
+
+  @include mq("md") {
+    bottom: auto;
+  }
+}

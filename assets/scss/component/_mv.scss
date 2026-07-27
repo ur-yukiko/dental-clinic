@@ -1,0 +1,165 @@
+@use "../global" as *;
+
+.p-sub-flower-bg__warapper {
+  background-image: url(../img/common/bg-pc.png);
+  background-repeat: no-repeat;
+  background-position: top 222px center;
+
+  @include mq("md") {
+    background-image: url(../img/common/bg-sp.png);
+    background-position: top 300px left -160px;
+  }
+}
+
+.c-mv {
+  width: 100%;
+  height: 600px;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+  }
+}
+
+.c-mv__text {
+  background: rgba($white, 0.5);
+  padding: 8px 24px;
+  position: absolute;
+  top: 282px;
+  left: 10.8%;
+}
+
+.c-mv__title {
+  font-size: 34px;
+  color: $black;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+
+  @include mq("md") {
+    font-size: clamp(23px, 7.1vw, 28px);
+  }
+}
+
+.c-mv__contact-box {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: $white;
+  border-radius: 4px;
+  box-shadow: $shadow;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 28px 12px 24px;
+
+  @include mq("md") {
+    top: auto;
+    bottom: 20px;
+  }
+}
+
+.c-mv__contact-icon {
+  img {
+    width: 25px;
+    height: 32.61px;
+  }
+}
+
+.c-mv__contact-link {
+  padding-bottom: 4px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.c-mv__contact-note {
+  font-size: 13px;
+  line-height: 1.615;
+}
+
+//下層ページのmvコンタクトボックス
+.c-sub-mv {
+  .c-mv__contact-box {
+    @include mq("md") {
+      display: none; //SP時非表示
+    }
+  }
+}
+
+
+.c-sub-mv {
+  background-color: $background-color;
+  height: 300px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    background-color: $white;
+    z-index: -1;
+  }
+}
+
+.c-sub-mv__inner {
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+
+  @include mq("md") {
+    padding-inline: 20px;
+  }
+}
+
+.c-sub-mv__title {
+  padding: 38px 24px 32px;
+  border: 1px solid $green;
+  background-color: $white;
+}
+
+.c-sub-mv__title--ja {
+  font-size: 36px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  color: $green;
+  line-height: 1.58;
+
+  @include mq("md") {
+    font-size: 30px;
+  }
+}
+
+.c-sub-mv__title--en {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 20px;
+  padding-top: 21px;
+  line-height: 1.57;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 2px;
+    background-color: $green;
+  }
+}

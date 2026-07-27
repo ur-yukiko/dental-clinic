@@ -1,0 +1,176 @@
+@use "../global" as *;
+
+
+/* ====================
+  はじめに
+==================== */
+.p-intro {
+  margin-top: $section-mt-pc;
+  margin-bottom: $section-mb-pc;
+
+  @include mq("md") {
+    margin-top: $section-mt-sp;
+  }
+}
+
+.p-intro__description {
+  &:first-of-type {
+    margin-bottom: 48px;
+  }
+}
+
+
+/* ====================
+  price-pageテーブル共通
+==================== */
+.p-price-page__table {
+  border-collapse: collapse; //隣り合うセルの境界線を1本にまとめる
+  table-layout: fixed;
+  width: 100%;
+
+  tr {
+    th, td {
+      border: 1px solid $gray;
+      height: 55px;
+      font-weight: 600;
+      vertical-align: middle;
+      padding-inline: 16px;
+
+      @include mq("smd") {
+        padding: 6px;
+        font-size: 15px;
+      }
+    }
+  }
+}
+
+/* ====================
+  保険診療
+==================== */
+.p-insurance {
+  margin-bottom: $section-mb-pc;
+}
+
+.p-insurance__price-table {
+  margin-bottom: 48px;
+
+  tr {
+    th {
+      width: 26%;
+      background-color: $background-table-color;
+      text-align: left;
+    }
+
+    td:nth-of-type(1) {
+      width: 53%;
+    }
+
+    td:nth-of-type(2) {
+      width: 21%;
+      text-align: center;
+    }
+  }
+}
+
+.p-insurance__treatment-table {
+
+  tr {
+    th {
+      text-align: left;
+      background-color: $background-table-color;
+    }
+
+    td {
+      text-align: center;
+    }
+  }
+
+  //タイトル
+  .col-title {
+    width: 53%;
+  }
+
+  //型セット
+  .col-sub {
+    width: 16%;
+    min-width: 82px;
+  }
+
+  //回数
+  .col-count {
+    width: 16%;
+    min-width: 82px;
+  }
+
+  //金額
+  .col-price {
+    width: 20%;
+    min-width: 70px;
+  }
+
+  @media (max-width: 590px) {
+    .col-title {
+      width: auto;
+      min-width: 0;
+    }
+
+    .col-sub {
+      width: 82px;
+      min-width: 82px;
+    }
+
+    .col-count {
+      width: 75px;
+      min-width: 75px;
+    }
+
+    .col-price {
+      width: 70px;
+      min-width: 70px;
+    }
+  }
+
+  @include mq("smd") {
+    .col-sub {
+      width: 60px;
+      min-width: 60px;
+    }
+
+    .col-count {
+      width: 55px;
+      min-width: 55px;
+    }
+  }
+
+  @include mq("sm") {
+    .col-sub {
+      width: 40px;
+      min-width: 40px;
+    }
+  }
+}
+
+
+/* ====================
+  自費診療
+==================== */
+.p-private {
+  margin-bottom: $section-mb-pc;
+}
+
+.p-private__table {
+
+  tr {
+    th {
+      width: 77.5%;
+      background-color: $background-table-color;
+      text-align: left;
+    }
+
+    td {
+      width: 22.5%;
+      text-align: center;
+    }
+  }
+}
+

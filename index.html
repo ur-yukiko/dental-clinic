@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>えきまえ歯科クリニック</title>
+  <meta name="description" content="駅から徒歩1分のえきまえ歯科クリニック。患者様に寄り添った治療と先端設備の導入で、将来を見据えた健康な歯を守る治療をご提案します。">
+  <meta property="og:title" content="えきまえ歯科クリニック">
+  <meta property="og:description" content="駅から徒歩1分のえきまえ歯科クリニック。患者様に寄り添った治療と先端設備の導入で、将来を見据えた健康な歯を守る治療をご提案します。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://example.com/img/ogp.png">
+  <meta name="robots" content="noindex">
+  <link rel="shortcut icon" href="./assets/img/common/favicon.ico">
+  <link rel="shortcut icon" href="./assets/img/favicon.ico" type="image/vnd.microsoft.icon">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon-180x180.png">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="top-page">
+  <div class="p-top-flower-bg__warapper">
+    <!--========== ▼ header ▼ ==========-->
+    <header class="l-header">
+      <div class="l-header__inner">
+        <a href="./" class="l-header__logo">
+          <img src="./assets/img/common/logo.svg" alt="えきまえ歯科クリニック">
+          <span class="l-header__logo-title">えきまえ<br>歯科クリニック</span>
+        </a>
+        <!--========== ▼ ハンバーガーボタン ▼ ==========-->
+        <button type="button" id="js-drawer-button" class="l-header__icon l-drawer-icon">
+          <span class="l-drawer-icon__bar"></span>
+        </button>
+        <nav id="js-drawer-content" class="l-header__nav">
+          <ul class="l-header__nav-list l-header__nav-line">
+            <li class="l-header__nav-item">
+              <a href="./" class="l-header__nav-link">
+                <span class="l-header__nav-link--en">Home</span>
+                <span class="l-header__nav-link--ja">ホーム</span>
+              </a>
+            </li>
+            <li class="l-header__nav-item">
+              <a href="./about/" class="l-header__nav-link">
+                <span class="l-header__nav-link--en">About</span>
+                <span class="l-header__nav-link--ja">初めての方へ</span>
+              </a>
+            </li>
+            <li class="l-header__nav-item">
+              <a href="./guide/" class="l-header__nav-link">
+                <span class="l-header__nav-link--en">Guide</span>
+                <span class="l-header__nav-link--ja">診療案内</span>
+              </a>
+            </li>
+            <li class="l-header__nav-item">
+              <a href="./price/" class="l-header__nav-link">
+                <span class="l-header__nav-link--en">Price</span>
+                <span class="l-header__nav-link--ja">治療費</span>
+              </a>
+            </li>
+            <li class="l-header__nav-item">
+              <a href="./staff/" class="l-header__nav-link">
+                <span class="l-header__nav-link--en">Staff</span>
+                <span class="l-header__nav-link--ja">スタッフ</span>
+              </a>
+            </li>
+            <li class="l-header__nav-item">
+              <a href="./access/" class="l-header__nav-link">
+                <span class="l-header__nav-link--en">Access</span>
+                <span class="l-header__nav-link--ja">アクセス</span>
+              </a>
+            </li>
+          </ul>
+          <!-- SPドロワーメニュー用コンタクトボックス -->
+          <div class="l-header__nav-contact-item">
+            <div class="c-mv__contact-box l-header__nav-contact-box">
+              <div class="c-mv__contact-icon">
+                <img src="./assets/img/common/icon-tel.svg" alt="">
+              </div>
+              <div class="c-mv__contact-wrap">
+                <a class="c-mv__contact-link link-none" href="tel:0000000000">00-0000-0000</a>
+                <p class="c-mv__contact-note">診療時間 9:00～19:00</p>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!--========== ▼ mv ▼ ==========-->
+    <section class="c-mv">
+      <picture>
+        <source srcset="./assets/img/top/mv-sp.jpg" media="(max-width: 767px)">
+        <img src="./assets/img/top/mv-pc.jpg" alt="えきまえ歯科クリニックの院内受付風景">
+      </picture>
+      <div class="c-mv__text">
+        <h1 class="c-mv__title">
+          いつまでも健康的で<br>素敵な歯を
+        </h1>
+      </div>
+      <div class="c-mv__contact-box">
+        <div class="c-mv__contact-icon">
+          <img src="./assets/img/common/icon-tel.svg" alt="">
+        </div>
+        <div class="c-mv__contact-wrap">
+          <a class="c-mv__contact-link link-none" href="tel:0000000000">00-0000-0000</a>
+          <p class="c-mv__contact-note">診療時間 9:00～19:00</p>
+        </div>
+      </div>
+    </section>
+    <!--========== ▼ top-access ▼ ==========-->
+    <section class="p-top-access">
+      <div class="p-top-access__inner f-wrapper--md">
+        <div class="p-top-access__timearea c-medical-time">
+          <h2 class="c-medical-time__title">診療時間</h2>
+          <div class="c-medical-time__table-wrap">
+            <table class="c-medical-time__table">
+              <thead>
+                <tr>
+                  <th class="time">診療時間</th>
+                  <th>月</th>
+                  <th>火</th>
+                  <th>水</th>
+                  <th>木</th>
+                  <th>金</th>
+                  <th>土</th>
+                  <th>日</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="time">9:00～19:00</td>
+                  <td>○</td>
+                  <td>○</td>
+                  <td>○</td>
+                  <td>○</td>
+                  <td>○</td>
+                  <td>○</td>
+                  <td>－</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="c-medical-time__info">
+              <p class="c-medical-time__note">休憩：13:30～15:00</p>
+              <p class="c-medical-time__note">その他休診：祝日、年末年始等</p>
+            </div>
+            <div class="c-medical-time__tel-box">
+              <img src="./assets/img/common/icon-tel.svg" alt="">
+              <a class="c-medical-time__tel-link link-none" href="tel:0000000000">00-0000-0000</a>
+            </div>
+          </div>
+        </div>
+        <div class="p-top-access__map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6483.1405513579375!2d139.75556221604162!3d35.66295770669511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bc30337f299%3A0x19bdbf4494f29c9b!2z44CSMTA1LTAwMjEg5p2x5Lqs6YO95riv5Yy65p2x5paw5qmL77yR5LiB55uu!5e0!3m2!1sja!2sjp!4v1772027306934!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <p class="p-top-access__address">〒105-0021 <br class="f-hidden-pc">東京都港区東新橋1丁目○○○○○</p>
+          <div class="c-map-btn">
+            <a class="c-btn" href="https://maps.app.goo.gl/mhwEcECpGYbzPt2R7" target="_blank" rel="noopener">Google Map で見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--========== ▼ concept ▼ ==========-->
+    <section class="p-concept">
+      <h2 class="c-heading__h2--en c-heading__h2--left" data-aos="fade-up">
+        Concept<span class="c-heading__h2--jp">理念</span>
+      </h2>
+      <div class="p-concept__card" data-aos="fade-up" data-aos-delay="200">
+        <div class="p-concept__img">
+          <img src="./assets/img/top/concept-bg.png" alt="患者さんの将来を見据えた治療のための診療環境">
+        </div>
+        <div class="p-concept__textarea">
+          <p class="p-concept__title">
+            患者さんの将来を見据えた治療
+          </p>
+          <div class="p-concept__description">
+            <p class="p-concept__text">
+              私たちは、今ある症状を治療するだけではなく、その先も健康な歯で過ごしていただくことを大切にしています。お口全体の状態を丁寧に確認し、患者さん一人ひとりのお悩みや生活に寄り添いながら、将来を見据えた治療をご提案します。
+            </p>
+            <p class="p-concept__text">
+              治療を終えたあとも、健やかなお口の状態を長く保つためには、日々のケアと定期的な検診が大切です。患者さんと一緒にお口の健康を守りながら、いつまでも自分の歯で食事や会話を楽しめるよう、長く寄り添える歯科医院を目指しています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!--/p-sub-flower-bg__warapper -->
+  <!--========== ▼ feature ▼ ==========-->
+  <section class="p-feature">
+    <h2 class="c-heading__h2--en c-heading__h2--right" data-aos="fade-up">
+      Feature<span class="c-heading__h2--jp">特徴</span>
+    </h2>
+    <ol class="p-feature__list f-wrapper--md">
+      <li class="p-feature__item" data-aos="fade-up" data-aos-delay="200">
+        <div class="p-feature__img">
+          <img src="./assets/img/top/feature-1.jpg" alt="歯科医が患者に説明している様子">
+        </div>
+        <div class="p-feature__textarea">
+          <div class="p-feature__label">
+            Reason<span class="p-feature__number">01</span>
+          </div>
+          <h3 class="p-feature__title">患者様に寄り添った治療</h3>
+          <p class="p-feature__description">
+            患者様のお悩みやご希望を丁寧にお伺いし、お口の状態に合わせた治療をご提案します。治療内容についても分かりやすくご説明し、ご納得いただいたうえで進めることを大切にしています。一人ひとりに寄り添い、安心して通っていただける診療を心がけています。
+          </p>
+        </div>
+      </li>
+      <li class="p-feature__item"  data-aos="fade-up" data-aos-delay="400">
+        <div class="p-feature__img">
+          <img src="./assets/img/top/feature-2.jpg" alt="診療室にある先端設備">
+        </div>
+        <div class="p-feature__textarea">
+          <div class="p-feature__label">
+            Reason<span class="p-feature__number">02</span>
+          </div>
+          <h3 class="p-feature__title">先端設備の導入</h3>
+          <p class="p-feature__description">
+            当院では、歯科用CTをはじめとした先端設備を導入しています。お口や歯の状態を詳しく確認することで、精密な診断と治療につなげています。患者様にも現在の状態や治療内容を分かりやすくご説明し、安心して治療を受けていただける環境づくりを大切にしています。
+          </p>
+        </div>
+      </li>
+      <li class="p-feature__item"  data-aos="fade-up" data-aos-delay="600">
+        <div class="p-feature__img">
+          <img src="./assets/img/top/feature-3.jpg" alt="歯科クリニックの建物外観">
+        </div>
+        <div class="p-feature__textarea">
+          <div class="p-feature__label">
+            Reason<span class="p-feature__number">03</span>
+          </div>
+          <h3 class="p-feature__title">駅から徒歩1分の利便性</h3>
+          <p class="p-feature__description">
+            最寄り駅から徒歩1分の場所にあり、通勤・通学の帰りや、お買い物の前後にも通いやすい立地です。定期的な検診や継続的な治療が必要な方にも、無理なく通院していただけます。お子さまからご高齢の方まで、長く安心して通っていただける歯科医院を目指しています。
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+  <!--========== ▼ news ▼ ==========-->
+  <section class="p-news">
+    <div class="p-news__bg-img">
+      <img src="./assets/img/top/news-bg.jpg" alt="診察室の様子">
+    </div>
+    <div class="p-news__inner f-wrapper--md">
+      <h2 class="p-news__title">クリニックからのお知らせ</h2>
+      <div class="p-news__tab">
+        <ul class="p-news__tab-list">
+          <li class="p-news__tab-item"><a href="#tab-news">お知らせ</a></li>
+          <li class="p-news__tab-item"><a href="#tab-guide">ご案内</a></li>
+        </ul>
+      </div>
+      <!-- お知らせタブ -->
+      <div id="tab-news" class="p-news__area">
+        <ul class="p-news__area-list">
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-07-15">2026年7月15日</time>
+              <p class="p-news__area-title">夏季休診のお知らせ</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-06-20">2026年6月20日</time>
+              <p class="p-news__area-title">7月の診療日および診療時間変更についてのお知らせ</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-05-02">2026年5月2日</time>
+              <p class="p-news__area-title">ゴールデンウィーク期間中の休診日と診療スケジュールについて</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-04-01">2026年4月1日</time>
+              <p class="p-news__area-title">診療時間変更のお知らせ</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-3-18">2026年3月18日</time>
+              <p class="p-news__area-title">院内設備のメンテナンスに伴う臨時休診についてのお知らせ</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- ご案内タブ -->
+      <div id="tab-guide" class="p-news__area" hidden>
+        <ul class="p-news__area-list">
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-07-08">2026年7月8日</time>
+              <p class="p-news__area-title">定期検診のご予約について</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-06-12">2026年6月12日</time>
+              <p class="p-news__area-title">お子さまの歯科検診と虫歯予防のための定期的なケアについて</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-05-16">2026年5月16日</time>
+              <p class="p-news__area-title">初めて当院を受診される患者様へ ご予約から診療までの流れについて</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-04-18">2026年4月18日</time>
+              <p class="p-news__area-title">歯のクリーニングと予防歯科のご案内</p>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <time class="p-news__area-time" datetime="2026-03-10">2026年3月10日</time>
+              <p class="p-news__area-title">ご予約の変更・キャンセルをされる場合のご連絡について</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!--========== ▼ footer ▼ ==========-->
+  <footer class="l-footer">
+    <div class="l-footer__inner f-wrapper--md">
+      <div class="l-footer__logo">
+        <img src="./assets/img/common/logo.svg" alt="えきまえ歯科クリニック">
+        <span class="l-footer__logo-title">えきまえ歯科クリニック</span>
+      </div>
+      <div class="l-footer__timearea c-medical-time">
+        <h2 class="c-medical-time__title">診療時間</h2>
+        <div class="c-medical-time__table-wrap">
+          <table class="c-medical-time__table">
+            <thead>
+              <tr>
+                <th class="time">診療時間</th>
+                <th>月</th>
+                <th>火</th>
+                <th>水</th>
+                <th>木</th>
+                <th>金</th>
+                <th>土</th>
+                <th>日</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="time">9:00～19:00</td>
+                <td>○</td>
+                <td>○</td>
+                <td>○</td>
+                <td>○</td>
+                <td>○</td>
+                <td>○</td>
+                <td>－</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="c-medical-time__info">
+            <p class="c-medical-time__note">休憩：13:30～15:00</p>
+            <p class="c-medical-time__note">その他休診：祝日、年末年始等</p>
+          </div>
+          <div class="c-medical-time__tel-box">
+            <img src="./assets/img/common/icon-tel.svg" alt="">
+            <a class="c-medical-time__tel-link link-none" href="tel:0000000000">00-0000-0000</a>
+          </div>
+        </div>
+      </div>
+      <div class="l-footer__map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6483.1405513579375!2d139.75556221604162!3d35.66295770669511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bc30337f299%3A0x19bdbf4494f29c9b!2z44CSMTA1LTAwMjEg5p2x5Lqs6YO95riv5Yy65p2x5paw5qmL77yR5LiB55uu!5e0!3m2!1sja!2sjp!4v1772027306934!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p class="p-top-access__address">〒105-0021 <br class="f-hidden-pc">東京都港区東新橋1丁目○○○○○</p>
+        <div class="c-map-btn">
+          <a class="c-btn" href="https://maps.app.goo.gl/mhwEcECpGYbzPt2R7" target="_blank" rel="noopener">Google Map で見る</a>
+        </div>
+      </div>
+    </div>
+    <nav class="l-footer__nav">
+      <ul class="l-footer__nav-list">
+        <li class="l-footer__nav-item"><a href="./" class="l-footer__nav-link">ホーム</a></li>
+        <li class="l-footer__nav-item"><a href="./about/" class="l-footer__nav-link">初めての方へ</a></li>
+        <li class="l-footer__nav-item"><a href="./guide/" class="l-footer__nav-link">診療案内</a></li>
+        <li class="l-footer__nav-item"><a href="./price/" class="l-footer__nav-link">治療費</a></li>
+        <li class="l-footer__nav-item"><a href="./staff/" class="l-footer__nav-link">スタッフ</a></li>
+        <li class="l-footer__nav-item"><a href="./access/" class="l-footer__nav-link">アクセス</a></li>
+      </ul>
+    </nav>
+    <div class="l-footer__copyright"><small>&copy; 2026 Ekimae Shika Clinic. All rights reserved.</small></div>
+  </footer>
+  <!--========== ▼ トップへ戻るボタン ▼ ==========-->
+  <a href="#" class="to-top" id="js-to-top">
+    <span class="to-top__text">TOP</span>
+    <span class="to-top__icon"></span>
+  </a>
+  <!--========== ▼ JS ▼ ==========-->
+  <script src="./assets/js/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>

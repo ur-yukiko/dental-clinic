@@ -1,0 +1,394 @@
+@use "../global" as *;
+
+/* ====================
+  クリニックの紹介
+==================== */
+.p-introduction {
+  margin-top: $section-mt-pc;
+  margin-bottom: $section-mb-pc;
+
+  @include mq("md") {
+    margin-top: $section-mt-sp;
+  }
+}
+
+.p-introduction__content {
+  display: flex;
+  gap: 11%;
+  margin-bottom: 56px;
+
+  @include mq("md") {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 36px;
+  }
+}
+
+.p-introduction__img {
+  width: 45%; //360px
+
+  @include mq("md") {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.p-introduction__text {
+  width: 44%; //352px
+  line-height: 1.8;
+
+  @include mq("md") {
+    width: 100%;
+  }
+}
+
+.p-introduction__balloon {
+  position: relative;
+  border-bottom: 1px solid $gray;
+  background-color: $white;
+  isolation: isolate;
+  text-align: center;
+  margin-bottom: 56px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    background-color: $white;
+    margin-bottom: 36px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -21px;
+    left: 50%;
+    z-index: -1;
+    width: 40px;
+    height: 40px;
+    border: 1px solid $gray;
+    border-color: $gray $gray transparent transparent;
+    background-color: $white;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}
+
+.p-introduction__lead {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.33;
+  padding-bottom: 8px;
+}
+
+
+.p-introduction__list-box {
+  background-color: $background-check-color;
+  padding: 40px;
+
+  @include mq("md") {
+    padding: 24px;
+  }
+}
+
+.p-introduction__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-row-gap: 18px;
+  grid-column-gap: 65px;
+  margin-inline: auto;
+  width: 584px;
+
+  @include mq("md") {
+    grid-template-columns: repeat(1, 1fr);
+    width: fit-content;
+  }
+}
+
+.p-introduction__item {
+  padding-left: 36px;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 19.85px;
+    background-image: url(../img/common/icon-check.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+}
+
+
+/* ====================
+  診療の流れ
+==================== */
+.p-flow {
+  margin-bottom: 80px;
+}
+
+.p-flow__list {
+  display: grid;
+  gap: 32px;
+  width: 100%;
+}
+
+
+.p-flow__item {
+  display: grid;
+  // grid-template-columns: 60px 88.6%;
+  grid-template-columns: 60px 1fr;
+
+  position: relative;
+  //ライン
+  .p-flow__line{
+    content: "";
+    position: absolute;
+    top: 36px;
+    left: 18px;
+    width: 1px;
+    height: 0;
+    background-color: $gray;
+    z-index: -1;
+
+    transition: height 0.1s ease-out;
+  }
+
+  &:last-of-type {
+    .p-flow__line {
+      display: none;
+    }
+  }
+}
+
+.p-flow__number {
+  grid-column: 1;
+
+
+  span {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: $second-font;
+    border: 1px solid $gray;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: $white;
+    text-align: center;
+    line-height: 36px;
+  }
+}
+
+.p-flow__content {
+  display: grid;
+  grid-template-columns: 1fr 36.7%;
+  align-items: start;
+  grid-column-gap: 7.8%;
+
+  @include mq("md") {
+    grid-template-columns: 1fr;
+    grid-column-gap: 0;
+  }
+}
+
+.p-flow__item-title {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: $second-font;
+}
+
+.p-flow__description {
+  font-size: 15px;
+}
+
+.p-flow__img {
+  img {
+    display: block;
+    width: 100%;
+  }
+
+  @include mq("md") {
+    margin-top: 16px;
+  }
+}
+
+/* ====================
+  クリニックのご案内
+==================== */
+.p-clinic-guide {
+  padding-block: 80px;
+  background-color: $background-color;
+}
+
+.p-clinic-guide__title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.p-clinic-guide__list {
+  display: flex;
+  justify-content: center;
+  column-gap: 55px;
+  row-gap: 55px;
+  flex-wrap: wrap;
+
+  @include mq("md") {
+    column-gap: 55px;
+    flex-direction: column;
+  }
+}
+
+.p-clinic-guide__item {
+  width: 330px;
+  background-color: $white;
+  text-align: center;
+  position: relative; //数字の基準
+
+  @media (max-width: 768px) {
+    max-width: 330px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+}
+
+
+.p-clinic-guide__number {
+  content: "";
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+
+  @include mq("sm") {
+    font-size: 40px;
+    top: -33px;
+  }
+}
+
+
+.p-clinic-guide__link {
+  display: block;
+  width: 100%; //カードレイアウト全体リンクに
+  height: 100%;
+  padding: 32px 24px 24px 24px;//余白はリンクに付ける
+
+  &:hover {
+    opacity: 1;
+
+    .p-clinic-guide__img img {
+      transform: scale(1.1); //ホバーしたら画像を拡大
+    }
+
+    .p-clinic-guide__label {
+      &::before,
+      &::after {
+      right: -32px; // 矢印を右に8px移動
+    }
+    }
+  }
+}
+
+.p-clinic-guide__img {
+  margin-bottom: 16px;
+  overflow: hidden;
+
+  img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s ease;
+  }
+}
+
+.p-clinic-guide__label {
+  position: relative;
+  display: inline-block;
+
+  //矢印の擬似要素 棒線
+  &::before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    right: -24px;
+    width: 20px;
+    height: 1px;
+    background-color: $gray;
+    transition: right 0.3s ease;
+  }
+
+  //先端のくの字
+  &::after {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    top: 50%;
+    right: -24px;
+    width: 5px;
+    height: 5px;
+    margin-top: -2px;
+    transform: rotate(45deg);
+    border-top: 1px solid $gray;
+    border-right: 1px solid $gray;
+    transition: right 0.3s ease;
+  }
+}
+
+.p-clinic-guide__reserve-card {
+  padding-top: 40px;
+  padding-inline: 24px;
+  text-align: left;
+  min-height: 250px;
+
+  @include mq("md") {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+}
+
+.p-clinic-guide__reserve-title {
+  font-size:  28px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.p-clinic-guide__reserve-box {
+  margin-bottom: 32px;
+
+  @include mq("sm") {
+    margin-bottom: 16px;
+  }
+}
+
+.p-clinic-guidete__tel-link.c-medical-time__tel-link {
+  font-size: 34px;
+
+  @include mq("sm") {
+    font-size: 25px;
+  }
+}
+
+.p-clinic-guide__reserve-info {
+  font-size: 13px;
+}
+
+

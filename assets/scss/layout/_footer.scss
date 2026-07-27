@@ -1,0 +1,128 @@
+@use "../global" as *;
+
+.l-footer {
+  border-top: 1px solid $green;
+}
+
+.l-footer__inner {
+  display: grid;
+  grid-template-columns: 45% 45%;
+  column-gap: 10%;
+  padding-top: 70px;
+  padding-bottom: 64px;
+
+  @include mq("md") {
+    grid-template-columns: 100%;
+    column-gap: 0;
+    padding-top: 64px;
+  }
+}
+
+.l-footer__logo,
+.l-footer__timearea {
+  grid-column: 1;
+
+  @include mq("md") {
+    grid-column: auto;
+    margin-inline: auto;
+  }
+}
+
+.l-footer__map {
+  grid-column: 2;
+  grid-row: 1 / 3;
+
+  @include mq("md") {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  iframe {
+    width: 100%;
+    height: 240px;
+    margin-bottom: 8px;
+
+    @include mq("md") {
+      margin-bottom: 17px;
+    }
+  }
+}
+
+.l-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  margin-bottom: 40px;
+
+  img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.l-footer__logo-title {
+  font-size: 20px;
+  line-height: 1.65;
+
+  @include mq("sm") {
+    font-size: 19px;
+  }
+}
+
+.l-footer__nav {
+  background-color: $background-color;
+  padding-block: 40px;
+}
+
+.l-footer__nav-list {
+  padding-inline: 40px;
+  max-width: calc(615px + 40px * 2);
+  display: flex;
+  justify-content: space-between;
+  margin-inline: auto;
+  text-align: center;
+
+  @include mq("md") {
+    max-width: calc(100% - 32px * 2);
+    justify-content: center;
+    column-gap: 56px;
+    flex-wrap: wrap;
+    padding-left: 0;
+    padding-right: 32px;
+  }
+}
+
+.l-footer__nav-item {
+  position: relative;
+  line-height: 1;
+
+  &:not(:last-child) {
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -28px;
+      transform: translateY(-50%) rotate(30deg);
+      width: 1px;
+      height: 16px;
+      background-color: $gray;
+    }
+  }
+}
+
+.l-footer__nav-link {
+  font-size: 14px;
+  line-height: 1.57;
+}
+
+.l-footer__copyright {
+  background-color: $green;
+  color: $white;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.66;
+  padding: 16px;
+}
+

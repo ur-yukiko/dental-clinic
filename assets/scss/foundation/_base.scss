@@ -1,0 +1,66 @@
+@use "../global" as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $base-font;
+  color: $gray;
+  font-size: $font-size;
+}
+
+a {
+  transition: 0.3s;
+
+  &:hover {
+    opacity: 0.6;
+  }
+}
+
+.link-none {
+  pointer-events: none;
+}
+
+/* ====================
+  共通
+==================== */
+.f-wrapper--md {
+  padding-inline: 40px;
+  max-width: calc(800px + 40px * 2);
+  margin-inline: auto;
+
+  @include mq("md") {
+    padding-inline: 20px;
+  }
+}
+
+.f-wrapper--lg {
+  padding-inline: 40px;
+  max-width: calc(1100px + 40px * 2);
+  margin-inline: auto;
+
+  @include mq("md") {
+    padding-inline: 20px;
+  }
+}
+
+
+/* ====================
+  非表示
+==================== */
+// PCのみ非表示
+.f-hidden-pc {
+  display: none;
+
+  @include mq("md") {
+    display: block;
+  }
+}
+
+// SPのみ非表示
+@include mq("md") {
+  .f-hidden-sp {
+    display: none;
+  }
+}

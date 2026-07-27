@@ -1,0 +1,37 @@
+// タイポグラフィ
+$base-font: "游明朝体", "Yu Mincho", YuMincho, "ヒラギノ明朝 Pro", "Hiragino Mincho Pro", "MS P明朝", "MS PMincho", serif;
+$second-font: "游ゴシック体", YuGothic, "游ゴシック Medium", "Yu Gothic Medium", "游ゴシック", "Yu Gothic", sans-serif;
+$font-size: 16px;
+
+// カラー
+$gray: #707070;
+$black: #333333;
+$white: #FFFFFF;
+$dark-gray: #50483D;
+$green: #179591;
+$border-gray: #CCCCCC;
+$border-light-gray: #EBECF0;
+$background-color: #F1F7F7;
+$background-check-color: #F3F7F9;
+$background-table-color: #F5F5F5;
+$green-gradation: linear-gradient(270deg, #179591 0%, #B8F5F5 50%, #179591 100%);
+
+
+// シャドウ
+$shadow: 0 0 20px rgba(204, 204, 204, 0.16);
+
+// レイアウト
+$section-mt-pc: 205px;
+$section-mb-pc: 80px;
+$section-mt-sp: 80px;
+
+// ブレークポイント
+$breakpoints: (
+  sm: "screen and (max-width: 375px)",
+  smd: "screen and (max-width: 480px)",
+  md: "screen and (max-width: 767px)",
+  lg: "screen and (max-width: 1024px)",
+  xl: "screen and (max-width: 1200px)",
+  xxl: "screen and (max-width: 1440px)",
+);
+

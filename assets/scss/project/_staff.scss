@@ -1,0 +1,198 @@
+@use "../global" as *;
+
+/* ====================
+  院長紹介
+==================== */
+.p-director {
+  margin-top: $section-mt-pc;
+  margin-bottom: $section-mb-pc;
+
+  @include mq("md") {
+    margin-top: $section-mt-sp;
+  }
+}
+
+.p-director__container {
+  display: flex;
+  align-items: flex-start;
+  gap: 4.5%;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+}
+
+.p-director__img {
+  width: 37.5%;
+
+  @include mq("md") {
+    width: 300px;
+    max-width: 100%;
+    margin-inline: auto;
+    margin-bottom: 24px;
+  }
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.p-director__textarea {
+  width: 58%;
+
+  @include mq("md") {
+    width: 100%;
+  }
+}
+
+.p-director__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: $green;
+}
+
+.p-director__name {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  margin-bottom: 32px;
+  width: fit-content;
+  position: relative;
+
+  @include mq("sm") {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -64px;
+    right: 0;
+    height: 2px;
+    background-color: $green;
+  }
+}
+
+.p-director__name--ja {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.p-director__name--en {
+  font-size: 14px;
+}
+
+.p-director__text {
+  line-height: 1.8;
+
+  & + & {
+    margin-top: 24px;
+  }
+}
+
+
+/* ====================
+  院長紹介
+==================== */
+.p-doctors {
+  margin-bottom: 104px;
+
+  @include mq("md") {
+    margin-bottom: 60px;
+  }
+}
+
+.p-doctors__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 368px);
+  column-gap: 64px;
+  justify-content: center;
+
+  @include mq("md") {
+    grid-template-columns: 1fr;
+  }
+}
+
+.p-doctors__item {
+  width: 100%;
+  padding-top: 25px;
+  padding-bottom: 56px;
+  border-top: 2px solid $green;
+
+  @include mq("md") {
+    max-width: 368px;
+    margin-inline: auto;
+  }
+}
+
+.p-doctors__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    left: 0;
+    width: 118px;
+    height: 118px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    background-color: $background-color;
+    z-index: -1;
+  }
+}
+
+.p-doctors__name {
+  padding-left: 16px;
+
+  @include mq("sm") {
+    padding-left: 0;
+  }
+}
+
+.p-doctors__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: $green;
+}
+
+.p-doctors__fullname {
+  font-size: 18px;
+  font-weight: 600;
+  display: block;
+
+  @include mq("sm") {
+    font-size: 16px;
+  }
+}
+
+.p-doctors__img {
+  width: 140px;
+  height: 92px;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.p-doctors__body {
+
+}
+
+.p-doctors__text {
+  padding-inline: 16px;
+  line-height: 1.8;
+
+  @include mq("sm") {
+    padding-inline: 0;
+  }
+}
+

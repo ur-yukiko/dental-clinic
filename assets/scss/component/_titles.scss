@@ -1,0 +1,215 @@
+@use "../global" as *;
+
+.c-heading__h2--en {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 24px;
+
+  @include mq("md") {
+    font-size: 40px;
+  }
+
+  @include mq("sm") {
+    font-size: 30px;
+  }
+
+
+  &::before {
+    position: absolute;
+    content: "";
+    top: 60px;
+    height: 1px;
+    background-color: $gray;
+
+    @include mq("md") {
+      width: 50px;
+      top: 43px;
+    }
+
+    @include mq("sm") {
+      top: 33px;
+    }
+  }
+}
+
+.c-heading__h2--jp {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: normal;
+  display: flex;
+  align-items: center;
+  line-height: 1.77;
+  top: -6px;
+  position: relative;
+
+  @include mq("md") {
+    font-size: 14px;
+    top: -2px;
+  }
+
+  //斜線
+  &::before {
+    position: absolute;
+    content: "";
+    width: 1px;
+    height: 30px;
+    background-color: $gray;
+    left: 40px;
+    top: -4px;
+    transform: rotate(30deg);
+
+    @include mq("md") {
+      height: 25px;
+      top: 0px;
+    }
+  }
+}
+
+
+//左寄せ見出し
+.c-heading__h2--en.c-heading__h2--left {
+  padding-left: 16.4%;
+
+  @include mq("md") {
+    padding-left: 63px;
+  }
+
+  &::before {
+    left: 0;
+    width: calc(16.4% - 46px); //横棒
+
+    @include mq("md") {
+      width: 50px;
+    }
+  }
+
+  .c-heading__h2--jp {
+    padding-left: 79px;
+
+    @include mq("md") {
+      padding-left: min(19.2%, 63px);
+    }
+
+    &::before {
+      @include mq("md") {
+        left: 35%;
+        transform: translateX(-50%) rotate(30deg);
+      }
+    }
+  }
+}
+
+
+//右寄せ見出し
+.c-heading__h2--en.c-heading__h2--right {
+  padding-right: 15.6%;
+  justify-content: flex-end; //右寄せ
+
+  @include mq("md") {
+    padding-right: 67px;
+  }
+
+  &::before {
+    right: 0;
+    width: calc(15.6% - 35px); //横棒
+
+    @include mq("md") {
+      width: 50px;
+    }
+  }
+
+  .c-heading__h2--jp {
+    padding-left: 79px;
+
+    @include mq("md") {
+      padding-left: min(18.5%, 60px);
+    }
+
+    &::before {
+      @include mq("md") {
+        left: 35%;
+        transform: translateX(-50%) rotate(30deg);
+      }
+    }
+  }
+}
+
+
+.c-section__heading {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: $green;
+  padding: 18px 24px 17px 33px;
+  background-color: $background-color;
+  margin-bottom: 40px;
+  position: relative;
+
+  @include mq("md") {
+    font-size: 20px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 9px;
+    height: 40px;
+    background-color: $green;
+  }
+}
+
+.c-info__heading {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.666;
+  padding-left: 20px;
+  margin-bottom: 24px;
+  position: relative;
+
+  &::before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 24px;
+    background-color: $green;
+  }
+}
+
+.c-section__sub-heading {
+  font-size: 20px;
+  font-weight: 600;
+  color: $green;
+  line-height: 1.6;
+  padding-bottom: 8px;
+  border-bottom: 2px solid $border-light-gray;
+  margin-bottom: 32px;
+  position: relative;
+
+  @include mq("md") {
+    font-size: 18px;
+  }
+
+  @include mq("sm") {
+    font-size: 15px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background-color: $green;
+  }
+}

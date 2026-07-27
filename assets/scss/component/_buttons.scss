@@ -1,0 +1,62 @@
+@use "../global" as *;
+
+.c-map-btn {
+  width: 188px;
+  margin-left: auto;
+}
+
+.c-btn {
+  font-size: 14px;
+  line-height: 1.57;
+  display: block;
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+  background-color: $white;
+  border: 1px solid $gray;
+  border-radius: 4px;
+}
+
+/*==============
+TOPへ戻るボタン
+==============*/
+.to-top {
+  position: fixed;
+  z-index: 10;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  .to-top__text {
+    font-size: 12px;
+    font-weight: 600;
+    color: $green;
+    line-height: 1;
+  }
+
+  .to-top__icon {
+  display: block;
+  background-image: url(../img/common/logo.svg);///* CSSフォルダから1つ上がる */
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 60px;
+  height: 60px;
+  }
+
+  @include mq("md") {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+
+  &.is-show {
+    opacity: 1;
+    visibility: visible;
+  }
+}

@@ -1,0 +1,312 @@
+@use "../global" as *;
+
+//共通
+.guide-page {
+
+  .c-sub-lead__description {
+    margin-bottom: 64px;
+  }
+
+  .c-section__sub-heading {
+    margin-top: 48px;
+  }
+}
+
+//ナビゲーション
+.p-sub-nav {
+  margin-bottom: 100px;
+
+  @include mq("md") {
+    margin-bottom: 80px;
+  }
+}
+
+.p-sub-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 0;
+  justify-content: center;
+
+  @include mq("md") {
+    gap: 20px;
+    max-width: 400px;
+    margin-inline: auto;
+  }
+}
+
+.p-sub-nav__item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  @include mq("md") {
+    padding-inline: 0px;
+    width: 170px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%) rotate(30deg);
+    width: 1px;
+    height: 70px;
+    background-color: $gray;
+
+    @include mq("md") {
+      display: none;
+    }
+  }
+
+  &:last-child {
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%) rotate(30deg);
+      width: 1px;
+      height: 70px;
+      background-color: $gray;
+
+      @include mq("md") {
+        display: none;
+      }
+    }
+  }
+}
+
+.p-sub-nav__link {
+  font-size: 14px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  position: relative;
+
+  &::before {
+    content: "";
+    background-repeat: no-repeat;
+    transform-origin: bottom center; // アイコンが揺れる軸を下側に設定
+    transition: transform 0.3s;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid $gray;
+    border-right: 1px solid $gray;
+    transition: bottom 0.3s;
+  }
+
+  &:hover {
+    opacity: 1;
+
+    &::before { //アイコンを揺らす
+      animation: icon-swing 0.6s ease;
+    }
+
+    &::after {
+      bottom: 0 //矢印を下に
+    }
+  }
+}
+
+//アイコンを揺らすアニメーション
+@keyframes icon-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+
+.p-sub-nav__link--general {
+  &::before {
+    background-image: url(../img/guide/icon-teeth-1.svg);
+    width: 35.63px;
+    height: 36.26px;
+  }
+}
+
+.p-sub-nav__link--prevention {
+  &::before {
+    background-image: url(../img/guide/icon-teeth-2.svg);
+    width: 35.63px;
+    height: 36.26px;
+  }
+}
+
+.p-sub-nav__link--whitening {
+  &::before {
+    background-image: url(../img/guide/icon-teeth-3.svg);
+    width: 58.28px;
+    height: 41.32px;
+    margin-top: -4px;
+  }
+}
+
+.p-sub-nav__link--implant {
+  &::before {
+    background-image: url(../img/guide/icon-teeth-4.svg);
+    width: 35.63px;
+    height: 38.55px;
+    margin-top: -2px;
+  }
+}
+
+/* =====================================================
+  共通セクション general 一般治療 / prevention 予防歯科
+===================================================== */
+.p-guide-section {
+  margin-bottom: $section-mb-pc;
+}
+
+.p-guide-section__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11%;
+
+  @include mq("md") {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.p-guide-section__text {
+  width: 44%;
+
+  @include mq("md") {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+}
+
+.p-guide-section__img {
+  width: 45%;
+  height: 240px;
+
+  @include mq("md") {
+    width: 100%;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+
+
+/* ==========================
+  whitening ホワイトニング
+========================== */
+.p-whitening {
+  margin-bottom: $section-mb-pc;
+}
+
+// 共通セクション(whitening / implant)
+.p-guide-section__img--lg {
+  width: 100%;
+  height: 240px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+}
+
+.p-section__description {
+  font-size: 16px;
+  line-height: 1.8;
+
+  & + & {
+    margin-top: 24px;
+  }
+}
+
+
+
+
+
+/* ====================
+  implant インプラント
+==================== */
+.p-implant {
+  margin-bottom: 112px;
+}
+
+.p-implant__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 248px);
+  gap: 32px 28px;
+  justify-content: center;
+
+  @include mq("md") {
+    grid-template-columns: 1fr;
+    gap: 32px 0;
+  }
+}
+
+.p-implant__item {
+  width: 100%;
+}
+
+.p-implant__item-number {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  span {
+    display: flex;
+    align-items: center;
+    font-size: 17px;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      width: 1px;
+      height: 17px;
+      background-color: $gray;
+      transform: rotate(40deg);
+      margin-right: 14px;
+    }
+  }
+}
+
+.p-implant__item-img {
+  width: 100%;
+  margin-bottom: 16px;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.p-implant__item-text {
+  font-size: 14px;
+  line-height: 1.57;
+}
+
